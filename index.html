@@ -71,7 +71,48 @@
   .infocard.on { opacity:1; transform:none; }
   .infocard h3 { margin:0 0 6px; font-size:15px; }
   .infocard p { margin:0; font-size:12px; color:var(--muted); line-height:1.7; }
-  @media (max-width: 960px) { .partsbox { display:none } }
+  @media (max-width: 960px) {
+    .partsbox {
+      display:block; left:16px; right:16px; top:auto; bottom:calc(88px + env(safe-area-inset-bottom)); width:auto;
+      padding:8px 10px 9px; border-radius:14px;
+    }
+    .partsbox h4 { margin:0 0 5px; font-size:10.5px; letter-spacing:.18em; }
+    #parts {
+      display:flex; gap:6px; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; padding-bottom:2px;
+    }
+    #parts::-webkit-scrollbar { display:none; }
+    .partsbox button {
+      display:inline-flex; flex:0 0 auto; align-items:center; width:auto;
+      padding:7px 11px; font-size:12px; line-height:1; text-align:center;
+      border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.68);
+      white-space:nowrap;
+    }
+    body.night .partsbox button { border-color:#2a3a4d; background:rgba(26,37,51,.72); }
+    .dock {
+      left:12px; right:12px; transform:none; bottom:calc(14px + env(safe-area-inset-bottom)); width:auto; max-width:none;
+      flex-wrap:wrap; justify-content:center; gap:3px 2px; padding:8px 10px; border-radius:18px;
+    }
+    .dock button { padding:8px 9px; font-size:12px; }
+    .dock .sep { display:none; }
+    .slider { padding:0 7px; }
+    .slider input { width:96px; }
+    .brand { left:18px; top:18px; }
+    .brand h1 { font-size:22px; }
+    .brand p { font-size:11px; letter-spacing:.14em; }
+    .hint { display:none; }
+    #stat { display:none; }
+    .infocard { left:16px; right:16px; top:96px; max-width:none; }
+  }
+  @media (max-width: 600px) {
+    .dock-break { display:block; flex-basis:100%; height:0; }
+    .partsbox { bottom:calc(116px + env(safe-area-inset-bottom)); }
+    .dock { padding:7px 8px; }
+    .dock button { padding:7px 8px; font-size:11.5px; }
+    .slider { font-size:11.5px; gap:5px; padding:0 5px; }
+    .slider input { width:88px; }
+    .slider b { width:34px; }
+  }
   body.night .brand h1, body.night .brand p, body.night .hint b, body.night #stat b { color:#f2f5f8; }
   body.night .brand p, body.night .hint, body.night #stat { color:#9fb0c2; }
   body.night .dock, body.night .partsbox, body.night .infocard { background:#1a2533e6; border-color:#2a3a4d; }
@@ -83,6 +124,25 @@
   #stat { right:34px; bottom:30px; font-size:12px; color:var(--muted); text-align:right; line-height:1.8; }
   #stat b { color:var(--ink); font-weight:600; }
   @media (max-width: 760px) { .brand h1{font-size:20px} .hint{display:none} #stat{display:none} .dock button{padding:8px 12px;font-size:12px} }
+  .dock-break { display:none; }
+  .ps-hint { display:none; }
+  @media (max-width: 960px) { .partsbox h4 { display:flex; justify-content:space-between; align-items:center; gap:8px; } .ps-hint { display:inline; font-size:10px; font-weight:400; letter-spacing:0; color:var(--muted); } }
+  @media (max-width: 760px) { .brand h1 { font-size:22px; } .hint { display:none; } #stat { display:none; } .dock button { padding:7px 8px; font-size:11.5px; } }
+  @media (max-width: 600px) {
+    .partsbox { bottom:calc(116px + env(safe-area-inset-bottom)); }
+    .dock { padding:7px 8px; }
+    .dock button { padding:7px 8px; font-size:11.5px; }
+    .slider { font-size:11.5px; gap:5px; padding:0 5px; }
+    .slider input { width:88px; }
+    .slider b { width:34px; }
+  }
+  @media (max-width: 960px) {
+    .partsbox h4 { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .ps-hint { display:inline; font-size:10px; font-weight:400; letter-spacing:0; color:var(--muted); }
+  }
+  @media (max-width: 600px) {
+    .dock-break { display:block; flex-basis:100%; height:0; }
+  }
 </style>
 </head>
 <body>
@@ -105,6 +165,7 @@
   <button data-theme="mint">薄荷</button>
   <button data-theme="graphite">石墨</button>
   <span class="sep"></span>
+  <span class="dock-break"></span>
   <label class="slider"><input id="explode" type="range" min="0" max="100" value="0"><b id="expVal">0%</b></label>
   <button id="lights">亮灯</button>
   
@@ -112,7 +173,7 @@
   
   <button id="reset">复位</button>
 </nav>
-<div class="panel partsbox"><h4>部件</h4><div id="parts"></div></div>
+<div class="panel partsbox"><h4>部件<span class="ps-hint">左右滑动</span></h4><div id="parts"></div></div>
 <div class="panel infocard" id="info"></div>
 <div id="toast"></div>
 
